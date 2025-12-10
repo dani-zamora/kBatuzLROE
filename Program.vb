@@ -1,7 +1,6 @@
 Imports System
 Imports System.Collections.Generic
 Imports System.Globalization
-Imports System.Runtime.CompilerServices
 Imports System.Threading
 Imports kBatuzLROE.DataLayer
 Imports kBatuzLROE.My
@@ -27,7 +26,7 @@ Module Program
 		Try
 			Dim flag As Boolean = args.Count <> 3 And args.Count <> 4
 			If flag Then
-				Throw New Exception("Número de parámetros incorrecto. Se esperaban 3: ODBC, EMPRESA, {TRIMESTRE o FACTURA}")
+				Throw New Exception("NÃºmero de parÃ¡metros incorrecto. Se esperaban 3: ODBC, EMPRESA, {TRIMESTRE o FACTURA}")
 			End If
 			nombreOdbc = args(0)
 			empresa = args(1)
@@ -47,21 +46,22 @@ Module Program
 				End If
 			End If
 		Catch innerException As Exception
-			Throw New Exception("Error en parámetros", innerException)
+			Throw New Exception("Error en parÃ¡metros", innerException)
 		End Try
 	End Sub
 
-	' Token: 0x06000AB2 RID: 2738 RVA: 0x00013FDC File Offset: 0x000121DC
-	<MethodImpl(MethodImplOptions.NoInlining Or MethodImplOptions.NoOptimization)>
-	Private Sub Consulta(ot As ObligadoTributario)
-		Dim instance As Object = New LROE_Consulta_240_1_2(ot, trimestreConsulta)
-		NewLateBinding.LateCall(instance, Nothing, "EnviarLROE", New Object(-1) {}, Nothing, Nothing, Nothing, True)
-		Interaction.MsgBox(RuntimeHelpers.GetObjectValue(NewLateBinding.LateGet(instance, Nothing, "TextoResultado", New Object(-1) {}, Nothing, Nothing, Nothing)), MsgBoxStyle.Information, Nothing)
-		instance = New LROE_Consulta_240_1_1(ot, trimestreConsulta)
-		NewLateBinding.LateCall(instance, Nothing, "EnviarLROE", New Object(-1) {}, Nothing, Nothing, Nothing, True)
-		Interaction.MsgBox(RuntimeHelpers.GetObjectValue(NewLateBinding.LateGet(instance, Nothing, "TextoResultado", New Object(-1) {}, Nothing, Nothing, Nothing)), MsgBoxStyle.Information, Nothing)
-		ProjectData.EndApp()
-	End Sub
+        ' Token: 0x06000AB2 RID: 2738 RVA: 0x00013FDC File Offset: 0x000121DC
+        <MethodImpl(MethodImplOptions.NoInlining Or MethodImplOptions.NoOptimization)>
+        Private Sub Consulta(ot As ObligadoTributario)
+                Dim consultaSinSG As New LROE_Consulta_240_1_2(ot, trimestreConsulta)
+                consultaSinSG.EnviarLROE()
+                Interaction.MsgBox(consultaSinSG.TextoResultado, MsgBoxStyle.Information, Nothing)
+
+                Dim consultaConSG As New LROE_Consulta_240_1_1(ot, trimestreConsulta)
+                consultaConSG.EnviarLROE()
+                Interaction.MsgBox(consultaConSG.TextoResultado, MsgBoxStyle.Information, Nothing)
+                ProjectData.EndApp()
+        End Sub
 
 	' Token: 0x06000AB3 RID: 2739 RVA: 0x0001407C File Offset: 0x0001227C
 	<STAThread()>
@@ -75,12 +75,12 @@ Module Program
 			Dim log As Comun.Log = New Comun.Log()
 			getArgumentos(args)
 			Comun.odbc = New ConexionOdbc(nombreOdbc)
-			log.NewLine(String.Format("Conexión con base de datos {0}: OK", nombreOdbc))
+			log.NewLine(String.Format("ConexiÃ³n con base de datos {0}: OK", nombreOdbc))
 			Dim obligadoTributarioDB As ObligadoTributarioDB = New ObligadoTributarioDB(empresa)
 			Dim obligadoTributario As ObligadoTributario = obligadoTributarioDB.GetObligadoTributario()
 			Dim flag As Boolean = CDbl(obligadoTributario.Hacienda) <> Conversions.ToDouble("1")
 			If flag Then
-				Throw New Exception("El Campo Hacienda en Configuración tiene que ser ""Vizcaya"" ")
+				Throw New Exception("El Campo Hacienda en ConfiguraciÃ³n tiene que ser ""Vizcaya"" ")
 			End If
 			log.NewLine(String.Format("Carga de datos de {0}: OK", obligadoTributario.NombreRazon))
 			Dim flag2 As Boolean = consultaLROE
@@ -92,44 +92,34 @@ Module Program
 				envios = envioLROEDB.Envios
 				Dim flag3 As Boolean = envios.Count = 0
 				If flag3 Then
-					log.NewLine("No hay datos para envío")
+					log.NewLine("No hay datos para envÃ­o")
 					Return
 				End If
-				log.NewLine("Carga de datos de envíos al LROE: OK")
+				log.NewLine("Carga de datos de envÃ­os al LROE: OK")
 			End If
-			Try
-				For Each obj As Object In envios
-					CType(obj, EnvioLROE_).EnviarLROE()
-					Dim flag4 As Boolean = CType(obj, EnvioLROE_).ErrorEnvio
-					Dim flag5 As Boolean = Not flag4
-					If flag5 Then
-						Dim flag6 As Boolean = CType(obj, EnvioLROE_).Registro.RespuestaLROE IsNot Nothing
-						If flag6 Then
-							Dim flag7 As Boolean = Operators.CompareString(CType(obj, EnvioLROE_).Registro.RespuestaLROE.TipoRespuesta, "Incorrecto", False) = 0 And Operators.CompareString(CType(obj, EnvioLROE_).Registro.RespuestaLROE.CodigoRespuesta, "B4_1000002", False) <> 0
-							flag4 = flag7
-						End If
-					End If
-					Dim flag8 As Boolean = flag4
-					If flag8 Then
-						Dim innerException As Exception = New Exception(CType(obj, EnvioLROE_).TextoResultado)
-						Throw New Exception("Error de envío", innerException)
-					End If
-				Next
-			Finally
-				Dim enumerator As List(Of EnvioLROE_).Enumerator
-				CType(enumerator, IDisposable).Dispose()
-			End Try
-			log.NewLine("Envío de modelo: OK")
-			Dim text As String
-			Try
-				For Each obj2 As Object In envios
-					text = text + vbCrLf & "-------------------------------------" & vbCrLf + CType(obj2, EnvioLROE_).TextoResultado + vbCrLf
-				Next
-			Finally
-				Dim enumerator2 As List(Of EnvioLROE_).Enumerator
-				CType(enumerator2, IDisposable).Dispose()
-			End Try
-			Interaction.MsgBox(text, MsgBoxStyle.Information, Nothing)
+                        For Each envio As EnvioLROE_ In envios
+                                envio.EnviarLROE()
+                                Dim flag4 As Boolean = envio.ErrorEnvio
+                                Dim flag5 As Boolean = Not flag4
+                                If flag5 Then
+                                        Dim flag6 As Boolean = envio.Registro.RespuestaLROE IsNot Nothing
+                                        If flag6 Then
+                                                Dim flag7 As Boolean = Operators.CompareString(envio.Registro.RespuestaLROE.TipoRespuesta, "Incorrecto", False) = 0 And Operators.CompareString(envio.Registro.RespuestaLROE.CodigoRespuesta, "B4_1000002", False) <> 0
+                                                flag4 = flag7
+                                        End If
+                                End If
+                                Dim flag8 As Boolean = flag4
+                                If flag8 Then
+                                        Dim innerException As Exception = New Exception(envio.TextoResultado)
+                                        Throw New Exception("Error de envÃ­o", innerException)
+                                End If
+                        Next
+                        log.NewLine("EnvÃ­o de modelo: OK")
+                        Dim text As String
+                        For Each envio As EnvioLROE_ In envios
+                                text = text + vbCrLf & "-------------------------------------" & vbCrLf + envio.TextoResultado + vbCrLf
+                        Next
+                        Interaction.MsgBox(text, MsgBoxStyle.Information, Nothing)
 		Catch ex As Exception
 			Dim text2 As String = ex.Message
 			Dim flag9 As Boolean = ex.InnerException IsNot Nothing
