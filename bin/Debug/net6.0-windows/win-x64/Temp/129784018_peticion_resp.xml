@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:LROEPJ240FacturasRecibidasAltaModifRespuesta xmlns:ns2="https://www.batuz.eus/fitxategiak/batuz/LROE/esquemas/LROE_PJ_240_2_FacturasRecibidas_AltaModifRespuesta_V1_0_1.xsd">
+    <Cabecera>
+        <Modelo>240</Modelo>
+        <Capitulo>2</Capitulo>
+        <Operacion>A00</Operacion>
+        <Version>1.0</Version>
+        <Ejercicio>2025</Ejercicio>
+        <ObligadoTributario>
+            <NIF>A59588327</NIF>
+            <ApellidosNombreRazonSocial>Karve Organizacion e Informatica S.A.</ApellidosNombreRazonSocial>
+        </ObligadoTributario>
+    </Cabecera>
+    <DatosPresentacion>
+        <FechaPresentacion>10-12-2025 10:01:40</FechaPresentacion>
+        <NIFPresentador>38078043W</NIFPresentador>
+    </DatosPresentacion>
+    <Registros>
+        <Registro>
+            <IDRecibida>
+                <NumFactura>vrsw34dcr4rf</NumFactura>
+                <FechaExpedicionFactura>10-12-2025</FechaExpedicionFactura>
+                <EmisorFacturaRecibida>
+                    <NIF>B96549472</NIF>
+                </EmisorFacturaRecibida>
+            </IDRecibida>
+            <SituacionRegistro>
+                <EstadoRegistro>Correcto</EstadoRegistro>
+            </SituacionRegistro>
+        </Registro>
+    </Registros>
+</ns2:LROEPJ240FacturasRecibidasAltaModifRespuesta>

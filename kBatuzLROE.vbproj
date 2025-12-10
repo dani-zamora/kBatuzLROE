@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>kBatuzLROE</RootNamespace>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <SelfContained>true</SelfContained>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <OutputPath>M:\PrentXP\_INSTALACIONES\KarveTools\KarveTools\</OutputPath>
+    <!-- Ruta de compilación en modo "Release" -->
+    <DebugType>none</DebugType>
+    <!-- No generar símbolos de depuración -->
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+    <!-- No generar deps.json -->
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Evita copiar recursos satélite (carpetas de idioma) -->
+    <SatelliteResourceLanguages>none</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Karve.Security.Certificates">
+      <HintPath>..\..\..\..\PrentXP\_INSTALACIONES\Karve.Security.Certificates\Karve.Security.Certificates.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="System.Data.Odbc" Version="6.0.0" />
+  </ItemGroup>
+
+</Project>

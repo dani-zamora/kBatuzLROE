@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "kBatuzLROE": {
+      "commandName": "Project",
+      "commandLineArgs": "BATUZRC 00 2025T4 /FR"
+    }
+  }
+}
