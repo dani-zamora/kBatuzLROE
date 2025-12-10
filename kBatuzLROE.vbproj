@@ -28,6 +28,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Reference Include="Karve.Net.Http">
+      <HintPath>..\..\..\..\PrentXP\_INSTALACIONES\Karve.Net.Http\Karve.Net.Http.dll</HintPath>
+    </Reference>
     <Reference Include="Karve.Security.Certificates">
       <HintPath>..\..\..\..\PrentXP\_INSTALACIONES\Karve.Security.Certificates\Karve.Security.Certificates.dll</HintPath>
     </Reference>

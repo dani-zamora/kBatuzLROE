@@ -294,3 +294,4 @@ C:\kBatuzLROE\obj\Debug\net6.0-windows\win-x64\refint\kBatuzLROE.dll
 C:\kBatuzLROE\obj\Debug\net6.0-windows\win-x64\kBatuzLROE.pdb
 C:\kBatuzLROE\obj\Debug\net6.0-windows\win-x64\kBatuzLROE.genruntimeconfig.cache
 C:\kBatuzLROE\obj\Debug\net6.0-windows\win-x64\ref\kBatuzLROE.dll
+C:\kBatuzLROE\obj\Debug\net6.0-windows\win-x64\kBatuzLROE.sourcelink.json

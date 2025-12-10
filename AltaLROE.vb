@@ -86,11 +86,11 @@ Public Class AltaLROE
             End Try
         End Sub
 
-        Private ReadOnly _factura As String
-        Private ReadOnly _fecha As String
-        Private ReadOnly _xml As String
-        Private _xmlBytes As Byte()
-        Private _xmlB64 As String
+        'Private ReadOnly _factura As String
+        'Private ReadOnly _fecha As String
+        'Private ReadOnly _xml As String
+        'Private _xmlBytes As Byte()
+        'Private _xmlB64 As String
     End Class
 End Class
 
