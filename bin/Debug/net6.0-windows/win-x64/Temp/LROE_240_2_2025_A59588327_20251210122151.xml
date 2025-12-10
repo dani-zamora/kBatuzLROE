@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LROEPJ240FacturasRecibidasAltaModifPeticion xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="https://www.batuz.eus/fitxategiak/batuz/LROE/esquemas/LROE_PJ_240_2_FacturasRecibidas_AltaModifPeticion_V1_0_1.xsd">
+  <Cabecera xmlns="">
+    <Modelo>240</Modelo>
+    <Capitulo>2</Capitulo>
+    <Operacion>A00</Operacion>
+    <Version>1.0</Version>
+    <Ejercicio>2025</Ejercicio>
+    <ObligadoTributario>
+      <NIF>A59588327</NIF>
+      <ApellidosNombreRazonSocial>Karve Organizacion e Informatica S.A.</ApellidosNombreRazonSocial>
+    </ObligadoTributario>
+  </Cabecera>
+  <FacturasRecibidas xmlns="">
+    <FacturaRecibida>
+      <EmisorFacturaRecibida>
+        <NIF>B96549472</NIF>
+        <ApellidosNombreRazonSocial>LIMPIEZAS MIGUEL ALBORCH, S.L.</ApellidosNombreRazonSocial>
+      </EmisorFacturaRecibida>
+      <CabeceraFactura>
+        <NumFactura>fawedfc23wr4</NumFactura>
+        <FechaExpedicionFactura>10-12-2025</FechaExpedicionFactura>
+        <FechaOperacion>10-12-2025</FechaOperacion>
+        <FechaRecepcion>10-12-2025</FechaRecepcion>
+        <TipoFactura>F1</TipoFactura>
+      </CabeceraFactura>
+      <DatosFactura>
+        <DescripcionOperacion>C-0000041640</DescripcionOperacion>
+        <Claves>
+          <IDClave>
+            <ClaveRegimenIvaOpTrascendencia>01</ClaveRegimenIvaOpTrascendencia>
+          </IDClave>
+        </Claves>
+        <ImporteTotalFactura>183.92</ImporteTotalFactura>
+      </DatosFactura>
+      <IVA>
+        <DetalleIVA>
+          <CompraBienesCorrientesGastosBienesInversion>C</CompraBienesCorrientesGastosBienesInversion>
+          <InversionSujetoPasivo>N</InversionSujetoPasivo>
+          <BaseImponible>152</BaseImponible>
+          <TipoImpositivo>21</TipoImpositivo>
+          <CuotaIVASoportada>31.92</CuotaIVASoportada>
+          <CuotaIVADeducible>31.92</CuotaIVADeducible>
+        </DetalleIVA>
+      </IVA>
+    </FacturaRecibida>
+  </FacturasRecibidas>
+</LROEPJ240FacturasRecibidasAltaModifPeticion>

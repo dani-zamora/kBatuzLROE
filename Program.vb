@@ -20,8 +20,6 @@ Module Program
 	Private soloFacturasEmitidas As Boolean
 	Private soloFacturasRecibidas As Boolean
 
-
-	' Token: 0x06000AB1 RID: 2737 RVA: 0x00013E44 File Offset: 0x00012044
 	Private Sub getArgumentos(args As String())
 		Try
 			Dim flag As Boolean = args.Count <> 3 And args.Count <> 4
@@ -50,22 +48,17 @@ Module Program
 		End Try
 	End Sub
 
-        ' Token: 0x06000AB2 RID: 2738 RVA: 0x00013FDC File Offset: 0x000121DC
-        <MethodImpl(MethodImplOptions.NoInlining Or MethodImplOptions.NoOptimization)>
-        Private Sub Consulta(ot As ObligadoTributario)
-                Dim consultaSinSG As New LROE_Consulta_240_1_2(ot, trimestreConsulta)
-                consultaSinSG.EnviarLROE()
-                Interaction.MsgBox(consultaSinSG.TextoResultado, MsgBoxStyle.Information, Nothing)
+	Private Sub Consulta(ot As ObligadoTributario)
+		Dim consultaSinSG As New LROE_Consulta_240_1_2(ot, trimestreConsulta)
+		consultaSinSG.EnviarLROE()
+		Interaction.MsgBox(consultaSinSG.TextoResultado, MsgBoxStyle.Information, Nothing)
 
-                Dim consultaConSG As New LROE_Consulta_240_1_1(ot, trimestreConsulta)
-                consultaConSG.EnviarLROE()
-                Interaction.MsgBox(consultaConSG.TextoResultado, MsgBoxStyle.Information, Nothing)
-                ProjectData.EndApp()
-        End Sub
+		Dim consultaConSG As New LROE_Consulta_240_1_1(ot, trimestreConsulta)
+		consultaConSG.EnviarLROE()
+		Interaction.MsgBox(consultaConSG.TextoResultado, MsgBoxStyle.Information, Nothing)
+		ProjectData.EndApp()
+	End Sub
 
-	' Token: 0x06000AB3 RID: 2739 RVA: 0x0001407C File Offset: 0x0001227C
-	<STAThread()>
-	<MethodImpl(MethodImplOptions.NoInlining Or MethodImplOptions.NoOptimization)>
 	Sub Main(args As String())
 		Dim cultureInfo As CultureInfo = New CultureInfo("es-ES")
 		cultureInfo.NumberFormat.CurrencyDecimalSeparator = "."
@@ -97,29 +90,29 @@ Module Program
 				End If
 				log.NewLine("Carga de datos de envíos al LROE: OK")
 			End If
-                        For Each envio As EnvioLROE_ In envios
-                                envio.EnviarLROE()
-                                Dim flag4 As Boolean = envio.ErrorEnvio
-                                Dim flag5 As Boolean = Not flag4
-                                If flag5 Then
-                                        Dim flag6 As Boolean = envio.Registro.RespuestaLROE IsNot Nothing
-                                        If flag6 Then
-                                                Dim flag7 As Boolean = Operators.CompareString(envio.Registro.RespuestaLROE.TipoRespuesta, "Incorrecto", False) = 0 And Operators.CompareString(envio.Registro.RespuestaLROE.CodigoRespuesta, "B4_1000002", False) <> 0
-                                                flag4 = flag7
-                                        End If
-                                End If
-                                Dim flag8 As Boolean = flag4
-                                If flag8 Then
-                                        Dim innerException As Exception = New Exception(envio.TextoResultado)
-                                        Throw New Exception("Error de envío", innerException)
-                                End If
-                        Next
-                        log.NewLine("Envío de modelo: OK")
-                        Dim text As String
-                        For Each envio As EnvioLROE_ In envios
-                                text = text + vbCrLf & "-------------------------------------" & vbCrLf + envio.TextoResultado + vbCrLf
-                        Next
-                        Interaction.MsgBox(text, MsgBoxStyle.Information, Nothing)
+			For Each envio As EnvioLROE_ In envios
+				envio.EnviarLROE()
+				Dim flag4 As Boolean = envio.ErrorEnvio
+				Dim flag5 As Boolean = Not flag4
+				If flag5 Then
+					Dim flag6 As Boolean = envio.Registro.RespuestaLROE IsNot Nothing
+					If flag6 Then
+						Dim flag7 As Boolean = Operators.CompareString(envio.Registro.RespuestaLROE.TipoRespuesta, "Incorrecto", False) = 0 And Operators.CompareString(envio.Registro.RespuestaLROE.CodigoRespuesta, "B4_1000002", False) <> 0
+						flag4 = flag7
+					End If
+				End If
+				Dim flag8 As Boolean = flag4
+				If flag8 Then
+					Dim innerException As Exception = New Exception(envio.TextoResultado)
+					Throw New Exception("Error de envío", innerException)
+				End If
+			Next
+			log.NewLine("Envío de modelo: OK")
+			Dim text As String
+			For Each envio As EnvioLROE_ In envios
+				text = text + vbCrLf & "-------------------------------------" & vbCrLf + envio.TextoResultado + vbCrLf
+			Next
+			Interaction.MsgBox(text, MsgBoxStyle.Information, "kBatuzLROE")
 		Catch ex As Exception
 			Dim text2 As String = ex.Message
 			Dim flag9 As Boolean = ex.InnerException IsNot Nothing
@@ -128,7 +121,7 @@ Module Program
 			End If
 			Dim log As New Comun.Log
 			log.NewLine(text2)
-			Interaction.MsgBox(Strings.Trim(text2), MsgBoxStyle.Critical, Nothing)
+			Interaction.MsgBox(Strings.Trim(text2), MsgBoxStyle.Critical, "kBatuzLROE")
 		Finally
 			ProjectData.EndApp()
 		End Try

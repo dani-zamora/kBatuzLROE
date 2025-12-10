@@ -64,7 +64,9 @@ Namespace DataLayer
 					command.Parameters.AddWithValue("TEST", RuntimeHelpers.GetObjectValue(Interaction.IIf(Conversions.ToBoolean(NewLateBinding.LateGet(NewLateBinding.LateGet(Me._registro.Request.Envio, Nothing, "ObligadoTributario", New Object(-1) {}, Nothing, Nothing, Nothing), Nothing, "test", New Object(-1) {}, Nothing, Nothing, Nothing)), "1", "0")))
 					command.Parameters.AddWithValue("ERROR", "0")
 					command.Parameters.AddWithValue("STATUS", Me._registro.Response.Response.StatusCode)
-					command.Parameters.AddWithValue("STATUS_DESC", RuntimeHelpers.GetObjectValue(If(Me._registro.Response.Response.StatusDescription, DBNull.Value)))
+					'command.Parameters.AddWithValue("STATUS_DESC", RuntimeHelpers.GetObjectValue(If(Me._registro.Response.Response.StatusDescription, DBNull.Value)))
+					command.Parameters.AddWithValue("STATUS_DESC", RuntimeHelpers.GetObjectValue(If(Me._registro.Response.Response.ReasonPhrase, DBNull.Value)))
+
 					Dim flag As Boolean = Me._registro.RespuestaLROE IsNot Nothing
 					If flag Then
 						command.Parameters.AddWithValue("IDBATUZ", RuntimeHelpers.GetObjectValue(If(Me._registro.RespuestaLROE.Identificativo, DBNull.Value)))

@@ -7,36 +7,43 @@
       "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:apilroe\\httpwebrequestlroe.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\kbatuzlroe.vbproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:kbatuzlroe.vbproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\altalroe.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
-      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:altalroe.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\kbatuzlroe.vbproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
-      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:kbatuzlroe.vbproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\program.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
       "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:program.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\comun.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
-      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:comun.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\modelo240.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
-      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:modelo240.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\enviolroe_.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
       "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:enviolroe_.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\datalayer\\conexionodbc.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
-      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:datalayer\\conexionodbc.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\apilroe\\httpwebresponselroe.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:apilroe\\httpwebresponselroe.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Usuario\\AppData\\Local\\SourceServer\\92fdd5d2fa92a76b4f28bbfe0337d0f1527807001025eafcb87189567bba89a5\\ApiLROE\\HttpWebRequestLROE.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\datalayer\\registrolroedb.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:datalayer\\registrolroedb.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\kbatuzlroe.vbproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:kbatuzlroe.vbproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\kbatuzlroe.vbproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:kbatuzlroe.vbproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\datalayer\\obligadotributariodb.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:datalayer\\obligadotributariodb.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\obligadotributario.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:obligadotributario.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|c:\\kbatuzlroe\\comun.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}",
+      "RelativeMoniker": "D:0:0:{5F9EC63E-9D37-48B9-B9B7-3C9BB92EBFCB}|kBatuzLROE.vbproj|solutionrelative:comun.vb||{2C015C70-C72C-11D0-88C3-00A0C9110049}"
     }
   ],
   "DocumentGroupContainers": [
@@ -46,7 +53,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -59,76 +66,85 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "AltaLROE.vb",
-              "DocumentMoniker": "C:\\kBatuzLROE\\AltaLROE.vb",
-              "RelativeDocumentMoniker": "AltaLROE.vb",
-              "ToolTip": "C:\\kBatuzLROE\\AltaLROE.vb",
-              "RelativeToolTip": "AltaLROE.vb",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF4AAAAJAAAAAAAAAA==",
+              "Title": "EnvioLROE_.vb",
+              "DocumentMoniker": "C:\\kBatuzLROE\\EnvioLROE_.vb",
+              "RelativeDocumentMoniker": "EnvioLROE_.vb",
+              "ToolTip": "C:\\kBatuzLROE\\EnvioLROE_.vb",
+              "RelativeToolTip": "EnvioLROE_.vb",
+              "ViewState": "AgIAAEgBAAAAAAAAAAAMwFUBAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-12-10T09:26:24.06Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-10T12:48:46.622Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "RegistroLROEDB.vb",
+              "DocumentMoniker": "C:\\kBatuzLROE\\DataLayer\\RegistroLROEDB.vb",
+              "RelativeDocumentMoniker": "DataLayer\\RegistroLROEDB.vb",
+              "ToolTip": "C:\\kBatuzLROE\\DataLayer\\RegistroLROEDB.vb",
+              "RelativeToolTip": "DataLayer\\RegistroLROEDB.vb",
+              "ViewState": "AgIAADUAAAAAAAAAAAAgwDgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2025-12-10T12:42:03.845Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "HttpWebResponseLROE.vb",
+              "DocumentMoniker": "C:\\kBatuzLROE\\ApiLROE\\HttpWebResponseLROE.vb",
+              "RelativeDocumentMoniker": "ApiLROE\\HttpWebResponseLROE.vb",
+              "ToolTip": "C:\\kBatuzLROE\\ApiLROE\\HttpWebResponseLROE.vb",
+              "RelativeToolTip": "ApiLROE\\HttpWebResponseLROE.vb",
+              "ViewState": "AgIAADAAAAAAAAAAAAApwD8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2025-12-10T12:35:58.613Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "kBatuzLROE.vbproj",
+              "DocumentMoniker": "C:\\kBatuzLROE\\kBatuzLROE.vbproj",
+              "RelativeDocumentMoniker": "kBatuzLROE.vbproj",
+              "ToolTip": "C:\\kBatuzLROE\\kBatuzLROE.vbproj",
+              "RelativeToolTip": "kBatuzLROE.vbproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003380|",
+              "WhenOpened": "2025-12-10T11:23:43.869Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "kBatuzLROE",
               "DocumentMoniker": "C:\\kBatuzLROE\\kBatuzLROE.vbproj",
               "RelativeDocumentMoniker": "kBatuzLROE.vbproj",
               "ToolTip": "C:\\kBatuzLROE\\kBatuzLROE.vbproj",
               "RelativeToolTip": "kBatuzLROE.vbproj",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003380|",
-              "WhenOpened": "2025-12-10T08:58:40.207Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-10T11:22:36.422Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Modelo240.vb",
-              "DocumentMoniker": "C:\\kBatuzLROE\\Modelo240.vb",
-              "RelativeDocumentMoniker": "Modelo240.vb",
-              "ToolTip": "C:\\kBatuzLROE\\Modelo240.vb",
-              "RelativeToolTip": "Modelo240.vb",
-              "ViewState": "AgIAANsAAAAAAAAAAAAnwOsAAAAiAAAAAAAAAA==",
+              "DocumentIndex": 8,
+              "Title": "ObligadoTributarioDB.vb",
+              "DocumentMoniker": "C:\\kBatuzLROE\\DataLayer\\ObligadoTributarioDB.vb",
+              "RelativeDocumentMoniker": "DataLayer\\ObligadoTributarioDB.vb",
+              "ToolTip": "C:\\kBatuzLROE\\DataLayer\\ObligadoTributarioDB.vb",
+              "RelativeToolTip": "DataLayer\\ObligadoTributarioDB.vb",
+              "ViewState": "AgIAABcAAAAAAAAAAAAmwCMAAABYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-12-10T08:39:38.29Z"
+              "WhenOpened": "2025-12-10T09:52:38.433Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "kBatuzLROE.vbproj",
-              "DocumentMoniker": "C:\\kBatuzLROE\\kBatuzLROE.vbproj",
-              "RelativeDocumentMoniker": "kBatuzLROE.vbproj",
-              "ToolTip": "C:\\kBatuzLROE\\kBatuzLROE.vbproj",
-              "RelativeToolTip": "kBatuzLROE.vbproj",
-              "ViewState": "AgIAAA8AAAAAAAAAAAASwCIAAABiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003380|",
-              "WhenOpened": "2025-12-10T08:38:52.377Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "EnvioLROE_.vb",
-              "DocumentMoniker": "C:\\kBatuzLROE\\EnvioLROE_.vb",
-              "RelativeDocumentMoniker": "EnvioLROE_.vb",
-              "ToolTip": "C:\\kBatuzLROE\\EnvioLROE_.vb",
-              "RelativeToolTip": "EnvioLROE_.vb",
-              "ViewState": "AgIAAIoAAAAAAAAAAAAnwJYAAAAbAAAAAAAAAA==",
+              "DocumentIndex": 9,
+              "Title": "ObligadoTributario.vb",
+              "DocumentMoniker": "C:\\kBatuzLROE\\ObligadoTributario.vb",
+              "RelativeDocumentMoniker": "ObligadoTributario.vb",
+              "ToolTip": "C:\\kBatuzLROE\\ObligadoTributario.vb",
+              "RelativeToolTip": "ObligadoTributario.vb",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-12-10T08:38:58.891Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Comun.vb",
-              "DocumentMoniker": "C:\\kBatuzLROE\\Comun.vb",
-              "RelativeDocumentMoniker": "Comun.vb",
-              "ToolTip": "C:\\kBatuzLROE\\Comun.vb",
-              "RelativeToolTip": "Comun.vb",
-              "ViewState": "AgIAAF4AAAAAAAAAAIAwwHoAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-12-10T08:38:43.605Z"
+              "WhenOpened": "2025-12-10T09:49:29.771Z"
             },
             {
               "$type": "Document",
@@ -138,34 +154,46 @@
               "RelativeDocumentMoniker": "ApiLROE\\HttpWebRequestLROE.vb",
               "ToolTip": "C:\\kBatuzLROE\\ApiLROE\\HttpWebRequestLROE.vb",
               "RelativeToolTip": "ApiLROE\\HttpWebRequestLROE.vb",
-              "ViewState": "AgIAANEAAAAAAAAAAAAiwOIAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACQBAAAAAAAAAAAcwEoBAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-12-10T08:38:32.715Z",
+              "WhenOpened": "2025-12-10T09:47:06.908Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "ConexionOdbc.vb",
-              "DocumentMoniker": "C:\\kBatuzLROE\\DataLayer\\ConexionOdbc.vb",
-              "RelativeDocumentMoniker": "DataLayer\\ConexionOdbc.vb",
-              "ToolTip": "C:\\kBatuzLROE\\DataLayer\\ConexionOdbc.vb",
-              "RelativeToolTip": "DataLayer\\ConexionOdbc.vb",
-              "ViewState": "AgIAABAAAAAAAAAAAAAewCUAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-12-10T08:37:33.548Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 1,
               "Title": "Program.vb",
               "DocumentMoniker": "C:\\kBatuzLROE\\Program.vb",
               "RelativeDocumentMoniker": "Program.vb",
               "ToolTip": "C:\\kBatuzLROE\\Program.vb",
               "RelativeToolTip": "Program.vb",
-              "ViewState": "AgIAAHkAAAAAAAAAAAAmwIwAAAADAAAAAAAAAA==",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAMwHcAAABFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-12-10T08:26:16.924Z"
+              "WhenOpened": "2025-12-10T09:45:02.889Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "HttpWebRequestLROE.vb",
+              "DocumentMoniker": "C:\\Users\\Usuario\\AppData\\Local\\SourceServer\\92fdd5d2fa92a76b4f28bbfe0337d0f1527807001025eafcb87189567bba89a5\\ApiLROE\\HttpWebRequestLROE.vb",
+              "RelativeDocumentMoniker": "..\\Users\\Usuario\\AppData\\Local\\SourceServer\\92fdd5d2fa92a76b4f28bbfe0337d0f1527807001025eafcb87189567bba89a5\\ApiLROE\\HttpWebRequestLROE.vb",
+              "ToolTip": "C:\\Users\\Usuario\\AppData\\Local\\SourceServer\\92fdd5d2fa92a76b4f28bbfe0337d0f1527807001025eafcb87189567bba89a5\\ApiLROE\\HttpWebRequestLROE.vb",
+              "RelativeToolTip": "..\\Users\\Usuario\\AppData\\Local\\SourceServer\\92fdd5d2fa92a76b4f28bbfe0337d0f1527807001025eafcb87189567bba89a5\\ApiLROE\\HttpWebRequestLROE.vb",
+              "ViewState": "AgIAAP4AAAAAAAAAAAAAABQBAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2025-12-10T13:12:51.826Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Comun.vb",
+              "DocumentMoniker": "C:\\kBatuzLROE\\Comun.vb",
+              "RelativeDocumentMoniker": "Comun.vb",
+              "ToolTip": "C:\\kBatuzLROE\\Comun.vb",
+              "RelativeToolTip": "Comun.vb",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2025-12-10T09:45:20.608Z"
             }
           ]
         },

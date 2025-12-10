@@ -16,7 +16,7 @@ Imports System.Reflection
 <Assembly: System.Reflection.AssemblyCompanyAttribute("kBatuzLROE"),  _
  Assembly: System.Reflection.AssemblyConfigurationAttribute("Debug"),  _
  Assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0"),  _
- Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0710fcf6577518f69ccfc344537d618f215108d0"),  _
+ Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+da7ff896675d46178d4a9e7c936c0bd61484b984"),  _
  Assembly: System.Reflection.AssemblyProductAttribute("kBatuzLROE"),  _
  Assembly: System.Reflection.AssemblyTitleAttribute("kBatuzLROE"),  _
  Assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0"),  _

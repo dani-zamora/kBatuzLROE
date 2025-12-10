@@ -183,7 +183,7 @@ Public MustInherit Class EnvioLROE_
 
             Dim alta = DirectCast(Me, LROE_Alta_240_1_1)
             text &= String.Format(
-                "ALTA Modelo 240 - CapÃ­tulo 1.1 (Facturas Emitidas Con Software Garante) {0}",
+                "ALTA Modelo 240 - Capítulo 1.1 (Facturas Emitidas Con Software Garante) {0}",
                 vbCrLf)
             text &= String.Format(
                 "{0} registros {1}{2}",
@@ -195,7 +195,7 @@ Public MustInherit Class EnvioLROE_
 
             Dim anula = DirectCast(Me, LROE_Anula_240_1_1)
             text &= String.Format(
-                "ANULACIÃN Modelo 240 - CapÃ­tulo 1.1 (Facturas Emitidas Con Software Garante) {0}",
+                "ANULACIÓN Modelo 240 - Capítulo 1.1 (Facturas Emitidas Con Software Garante) {0}",
                 vbCrLf)
             text &= String.Format(
                 "{0} registros {1}{2}",
@@ -206,7 +206,7 @@ Public MustInherit Class EnvioLROE_
         ElseIf TypeOf Me Is LROE_Consulta_240_1_1 Then
 
             text &= String.Format(
-                "CONSULTA Modelo 240 - CapÃ­tulo 1.1  (Facturas Emitidas Con Software Garante) {0}{1}",
+                "CONSULTA Modelo 240 - Capítulo 1.1  (Facturas Emitidas Con Software Garante) {0}{1}",
                 vbCrLf,
                 vbCrLf)
 
@@ -214,7 +214,7 @@ Public MustInherit Class EnvioLROE_
 
             Dim altaModi = DirectCast(Me, LROE_AltaModi_240_1_2)
             text &= String.Format(
-                "ALTA/MODIFICACIÃN Modelo 240 - CapÃ­tulo 1.2 (Facturas Emitidas Sin Software Garante) {0}",
+                "ALTA/MODIFICACIÓN Modelo 240 - Capítulo 1.2 (Facturas Emitidas Sin Software Garante) {0}",
                 vbCrLf)
             text &= String.Format(
                 "{0} registros {1}{2}",
@@ -226,7 +226,7 @@ Public MustInherit Class EnvioLROE_
 
             Dim anula = DirectCast(Me, LROE_Anula_240_1_2)
             text &= String.Format(
-                "ANULACIÃN Modelo 240 - CapÃ­tulo 1.2  (Facturas Emitidas Sin Software Garante) {0}",
+                "ANULACIÓN Modelo 240 - Capítulo 1.2  (Facturas Emitidas Sin Software Garante) {0}",
                 vbCrLf)
             text &= String.Format(
                 "{0} registros {1}{2}",
@@ -237,14 +237,14 @@ Public MustInherit Class EnvioLROE_
         ElseIf TypeOf Me Is LROE_Consulta_240_1_2 Then
 
             text &= String.Format(
-                "CONSULTA Modelo 240 - CapÃ­tulo 1.2  (Facturas Emitidas Sin Software Garante) {0}",
+                "CONSULTA Modelo 240 - Capítulo 1.2  (Facturas Emitidas Sin Software Garante) {0}",
                 vbCrLf)
 
         ElseIf TypeOf Me Is LROE_AltaModi_240_2 Then
 
             Dim altaModiRec = DirectCast(Me, LROE_AltaModi_240_2)
             text &= String.Format(
-                "ALTA/MODIFICACIÃN Modelo 240 - CapÃ­tulo 2 (Facturas Recibidas) {0}",
+                "ALTA/MODIFICACIÓN Modelo 240 - Capítulo 2 (Facturas Recibidas) {0}",
                 vbCrLf)
             text &= String.Format(
                 "{0} registros {1}{2}",
@@ -261,7 +261,7 @@ Public MustInherit Class EnvioLROE_
             If RequestLROE IsNot Nothing AndAlso RequestLROE.Consulta Then
                 ' CONSULTA
                 text &= String.Format(
-                    "Id EnvÃ­o:{0}{1}{2}{3}",
+                    "Id Envío:{0}{1}{2}{3}",
                     vbCrLf,
                     cabeceraLROE.Identificativo,
                     vbCrLf,
@@ -295,7 +295,7 @@ Public MustInherit Class EnvioLROE_
             Else
                 ' ALTA / ANULACIÃN / MODIFICACIÃN
                 text &= String.Format(
-                    "Id EnvÃ­o:{0}{1}{2}{3}",
+                    "Id Envío:{0}{1}{2}{3}",
                     vbCrLf,
                     cabeceraLROE.Identificativo,
                     vbCrLf,
@@ -322,7 +322,7 @@ Public MustInherit Class EnvioLROE_
             Dim datosErrorEnvio As ErrorEnvio = _registro.DatosErrorEnvio
 
             text &= String.Format(
-                "{0}** ERROR DE ENVÃO **{1}{2}",
+                "{0}** ERROR DE ENVÍO **{1}{2}",
                 vbCrLf,
                 vbCrLf,
                 vbCrLf)
@@ -336,7 +336,7 @@ Public MustInherit Class EnvioLROE_
                 vbCrLf)
 
             text &= String.Format(
-                "DescripciÃ³n:{0}{1}{2}{3}",
+                "Descripción:{0}{1}{2}{3}",
                 vbCrLf,
                 datosErrorEnvio.Descripcion,
                 vbCrLf,

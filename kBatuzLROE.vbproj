@@ -6,6 +6,7 @@
     <TargetFramework>net6.0-windows</TargetFramework>
     <SelfContained>true</SelfContained>
     <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)'=='Debug'">
@@ -13,13 +14,10 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)'=='Release'">
-    <OutputPath>M:\PrentXP\_INSTALACIONES\KarveTools\KarveTools\</OutputPath>
-    <!-- Ruta de compilación en modo "Release" -->
-    <DebugType>none</DebugType>
-    <!-- No generar símbolos de depuración -->
+    <OutputPath>M:\PrentXP\_INSTALACIONES\KarveTools\KarveTools\</OutputPath>     <!-- Ruta de compilación en modo "Release" -->
+    <DebugType>none</DebugType>                                                   <!-- No generar símbolos de depuración -->
     <DebugSymbols>false</DebugSymbols>
-    <GenerateDependencyFile>true</GenerateDependencyFile>
-    <!-- No generar deps.json -->
+    <GenerateDependencyFile>true</GenerateDependencyFile>                         <!-- No generar deps.json -->
   </PropertyGroup>
 
   <PropertyGroup>
@@ -27,18 +25,26 @@
     <SatelliteResourceLanguages>none</SatelliteResourceLanguages>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Reference Include="Karve.Net.Http">
-      <HintPath>..\..\..\..\PrentXP\_INSTALACIONES\Karve.Net.Http\Karve.Net.Http.dll</HintPath>
-    </Reference>
-    <Reference Include="Karve.Security.Certificates">
-      <HintPath>..\..\..\..\PrentXP\_INSTALACIONES\Karve.Security.Certificates\Karve.Security.Certificates.dll</HintPath>
-    </Reference>
-  </ItemGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="System.Data.Odbc" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Karve.Net.Http">
+      <HintPath>M:\PrentXP\_INSTALACIONES\Karve.Net.Http\Karve.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="Karve.Security.Certificates">
+      <HintPath>M:\PrentXP\_INSTALACIONES\Karve.Security.Certificates\Karve.Security.Certificates.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>

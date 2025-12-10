@@ -295,3 +295,6 @@ C:\kBatuzLROE\obj\Debug\net6.0-windows\win-x64\kBatuzLROE.pdb
 C:\kBatuzLROE\obj\Debug\net6.0-windows\win-x64\kBatuzLROE.genruntimeconfig.cache
 C:\kBatuzLROE\obj\Debug\net6.0-windows\win-x64\ref\kBatuzLROE.dll
 C:\kBatuzLROE\obj\Debug\net6.0-windows\win-x64\kBatuzLROE.sourcelink.json
+C:\kBatuzLROE\bin\Debug\net6.0-windows\win-x64\Karve.Net.Http.dll
+C:\kBatuzLROE\bin\Debug\net6.0-windows\win-x64\Karve.Security.Certificates.dll
+C:\kBatuzLROE\bin\Debug\net6.0-windows\win-x64\BouncyCastle.Crypto.dll

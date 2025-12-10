@@ -2,17 +2,19 @@
 Imports System.Collections.Generic
 Imports System.IO
 Imports System.Net
+Imports System.Net.Http
 Imports System.Net.Security
+Imports System.Runtime.ConstrainedExecution
 Imports System.Security.Cryptography.X509Certificates
 Imports System.Xml.Serialization
-
+Imports Karve.Net.Http
+Imports Karve.Security.Certificates
 Imports kBatuzLROE.LROE_240_1_1_FE_CSG_AltaReq
 Imports kBatuzLROE.LROE_240_1_1_FE_CSG_ConReq
 Imports kBatuzLROE.LROE_240_1_2_FE_SSG_AltaModiReq
 Imports kBatuzLROE.LROE_240_1_2_FE_SSG_AnuReq
 Imports kBatuzLROE.LROE_240_1_2_FE_SSG_ConReq
 Imports kBatuzLROE.LROE_240_2_FR_AltaModiReq
-
 Imports kBatuzLROE.My
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
@@ -29,6 +31,9 @@ Namespace ApiLROE
         Private _certificado As X509Certificate
         Private _consulta As Boolean
         Private _xmlString As String
+        Private _rutaArchivoXmlGZip As String
+        Private _cliHttp As HttpClientManager
+        Private _headers As New Dictionary(Of String, String)
 
         Public ReadOnly Property Modelo As Object
             Get
@@ -57,6 +62,12 @@ Namespace ApiLROE
         Public ReadOnly Property XmlString As String
             Get
                 Return _xmlString
+            End Get
+        End Property
+
+        Public ReadOnly Property RutaArchivoXmlGZip As String
+            Get
+                Return _rutaArchivoXmlGZip
             End Get
         End Property
 
@@ -97,8 +108,26 @@ Namespace ApiLROE
             ServicePointManager.ServerCertificateValidationCallback = AddressOf AcceptAllCertifications
         End Sub
 
-        Public Sub SetCertificado(rutaCertificado As String, passCertificado As String)
-            _certificado = New X509Certificate(rutaCertificado, passCertificado, X509KeyStorageFlags.MachineKeySet)
+        Public Sub SetCertificado(Optional rutaCertificado As String = "",
+                                  Optional passCertificado As String = "",
+                                  Optional certificadoPem As String = "",
+                                  Optional clavePrivadaPem As String = "")
+
+            '_certificado = New X509Certificate(rutaCertificado, passCertificado, X509KeyStorageFlags.MachineKeySet)
+            Try
+                If certificadoPem <> "" Then
+                    _certificado = CertManager.GetX509FromPemKeys(certificadoPem, clavePrivadaPem)
+                Else
+                    'certificado.Ruta = "C:\Karve\CERTIFICADOS\KARVE\KARVE ORG 2026.pfx"
+                    'certificado.Pass = "CARLOS10"
+                    '_certificado = New X509Certificate2(rutaCertificado, passCertificado, X509KeyStorageFlags.MachineKeySet)
+                    _certificado = CertManager.GetX509FromPfx(rutaCertificado, passCertificado)
+                End If
+                CertManager.ValidateCertificate(_certificado)
+
+            Catch ex As Exception
+                Throw New Exception("Error cargando certificado", ex)
+            End Try
         End Sub
 
         Private Sub SetHeadersComunes()
@@ -220,7 +249,7 @@ Namespace ApiLROE
             AddGzip(sArchivoGZip)
         End Sub
 
-        Private Sub SetRequest()
+        Private Sub SetRequest_OLD2()
 
             _consulta = (TypeOf _envio Is LROE_Consulta_240_1_1 OrElse
                          TypeOf _envio Is LROE_Consulta_240_1_2)
@@ -249,43 +278,109 @@ Namespace ApiLROE
             AddGzip(sArchivoGZip)
         End Sub
 
+        Private Sub SetRequest()
+
+            'Carga la URL
+            _consulta = (TypeOf _envio Is LROE_Consulta_240_1_1 OrElse
+                         TypeOf _envio Is LROE_Consulta_240_1_2)
+
+            If CType(_envio.ObligadoTributario, ObligadoTributario).Test Then
+                _uri = If(_consulta,
+                          "https://pruesarrerak.bizkaia.eus/N3B4001M/kontsulta",
+                          "https://pruesarrerak.bizkaia.eus/N3B4000M/aurkezpena")
+            Else
+                _uri = If(_consulta,
+                          "https://sarrerak.bizkaia.eus/N3B4001M/kontsulta",
+                          "https://sarrerak.bizkaia.eus/N3B4000M/aurkezpena")
+            End If
+
+            'Carga el certificado:
+            If _certificado Is Nothing Then
+                SetCertificado(CType(_envio.ObligadoTributario, ObligadoTributario).RutaCertificado,
+                               CType(_envio.ObligadoTributario, ObligadoTributario).PassCertificado,
+                               CType(_envio.ObligadoTributario, ObligadoTributario).CertificadoPem,
+                               CType(_envio.ObligadoTributario, ObligadoTributario).ClavePrivadaPem)
+            End If
+
+            'Genera diccionario de headers:
+            Dim jsonEnvio = CStr(NewLateBinding.LateGet(_envio, Nothing, "JsonRequest", New Object() {}, Nothing, Nothing, Nothing))
+            _headers = New Dictionary(Of String, String) From {
+                {"Accept-Encoding", "gzip"},
+                {"Content-Encoding", "gzip"},
+                {"eus-bizkaia-n3-version", "1.0"},
+                {"eus-bizkaia-n3-content-type", "application/xml"},
+                {"eus-bizkaia-n3-data", jsonEnvio},
+                {"Connection", "Keep-Alive"},
+                {"Content-Type", "application/octet-stream"}
+            }
+
+            'Genera archivo XML comprimido:
+            _rutaArchivoXmlGZip = GeneraXmlGzip(_envio)
+
+            'Instancia cliente http:
+            _cliHttp = New HttpClientManager(_certificado)
+
+        End Sub
+
         Public Function GetResponseLROE() As HttpWebResponseLROE
 
             _responseLROE = Nothing
 
+            'Envio:
             Try
-                If _certificado Is Nothing Then
-                    Dim rutaCert As Object =
-                        NewLateBinding.LateGet(
-                            NewLateBinding.LateGet(_envio, Nothing, "ObligadoTributario", New Object() {}, Nothing, Nothing, Nothing),
-                            Nothing,
-                            "RutaCertificado",
-                            New Object() {}, Nothing, Nothing, Nothing)
-
-                    If Operators.ConditionalCompareObjectNotEqual(rutaCert, "", False) Then
-                        Dim passCert As Object =
-                            NewLateBinding.LateGet(
-                                NewLateBinding.LateGet(_envio, Nothing, "ObligadoTributario", New Object() {}, Nothing, Nothing, Nothing),
-                                Nothing,
-                                "passCertificado",
-                                New Object() {}, Nothing, Nothing, Nothing)
-
-                        SetCertificado(CStr(rutaCert), CStr(passCert))
-                    End If
-                End If
-
-                If _certificado IsNot Nothing Then
-                    _request.ClientCertificates.Add(_certificado)
-                End If
-
-                Dim response As HttpWebResponse = CType(_request.GetResponse(), HttpWebResponse)
-                _responseLROE = New HttpWebResponseLROE(response, CType(_envio, EnvioLROE_))
-
+                Using response = _cliHttp.HttpPost(_uri, _rutaArchivoXmlGZip, HttpContentType.OctetStream, _headers)
+                    _responseLROE = New HttpWebResponseLROE(response, CType(_envio, EnvioLROE_))
+                End Using
             Catch ex As Exception
                 _responseLROE = New HttpWebResponseLROE(ex)
             End Try
 
             Return _responseLROE
+
+            'Try
+            '    'If _certificado Is Nothing Then
+            '    '    SetCertificado(CType(_envio.ObligadoTributario, ObligadoTributario).RutaCertificado,
+            '    '                   CType(_envio.ObligadoTributario, ObligadoTributario).PassCertificado,
+            '    '                   CType(_envio.ObligadoTributario, ObligadoTributario).CertificadoPem,
+            '    '                   CType(_envio.ObligadoTributario, ObligadoTributario).ClavePrivadaPem)
+            '    'End If
+
+            '    'If _certificado IsNot Nothing Then
+            '    '    '_request.ClientCertificates.Add(_certificado)
+            '    'End If
+
+            '    'Dim cli As New HttpClientManager(_certificado)
+            '    'Dim response As HttpResponseMessage = cli.HttpPost(_uri, _xmlString, HttpContentType.Xml)
+
+
+
+            '    Dim response As HttpWebResponse = CType(_request.GetResponse(), HttpWebResponse)
+            '    _responseLROE = New HttpWebResponseLROE(response, CType(_envio, EnvioLROE_))
+
+
+            '    'Try
+            '    '    Dim cli As New HttpClientManager()
+            '    '    Using response As HttpWebResponse = cli.HttpPost(endpointUrl, xmlRequest, HttpContentType.Xml)
+            '    '        _responseLROE = New HttpWebResponseLROE(response, CType(_envio, EnvioLROE_))
+            '    '    End Using
+
+            '    'Catch ex As WebException
+            '    '    If ex.Response IsNot Nothing Then
+            '    '        Using reader As New StreamReader(ex.Response.GetResponseStream())
+            '    '            Dim errorMsg = reader.ReadToEnd()
+            '    '            Throw New Exception("Error HTTP: " & errorMsg, ex)
+            '    '        End Using
+            '    '    End If
+            '    '    Throw
+            '    'Catch ex As Exception
+            '    '    Throw New Exception("Error al enviar a VeriFactu", ex)
+            '    'End Try
+
+            'Catch ex As Exception
+            '    _responseLROE = New HttpWebResponseLROE(ex)
+            'End Try
+
+            'Return _responseLROE
         End Function
 
         Public Sub RealizarEnvio()
