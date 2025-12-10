@@ -1,7 +1,6 @@
-﻿Imports System
+Imports System
 Imports System.Collections
 Imports System.Globalization
-Imports System.Runtime.CompilerServices
 Imports kBatuzLROE.ApiLROE
 Imports kBatuzLROE.DataLayer
 Imports ConRes240_1_1 = kBatuzLROE.LROE_240_1_1_FE_CSG_ConRes
@@ -10,7 +9,7 @@ Imports Microsoft.VisualBasic.CompilerServices
 Imports Newtonsoft.Json
 
 ''' <summary>
-''' Clase base para envíos LROE (modelo 240 y 140).
+''' Clase base para envÃ­os LROE (modelo 240 y 140).
 ''' </summary>
 Public MustInherit Class EnvioLROE_
 
@@ -179,12 +178,12 @@ Public MustInherit Class EnvioLROE_
             text = String.Format(" ** ENTORNO DE PRUEBAS **{0}{1}", vbCrLf, vbCrLf)
         End If
 
-        ' Descripción de operación según tipo concreto
+        ' DescripciÃ³n de operaciÃ³n segÃºn tipo concreto
         If TypeOf Me Is LROE_Alta_240_1_1 Then
 
             Dim alta = DirectCast(Me, LROE_Alta_240_1_1)
             text &= String.Format(
-                "ALTA Modelo 240 - Capítulo 1.1 (Facturas Emitidas Con Software Garante) {0}",
+                "ALTA Modelo 240 - CapÃ­tulo 1.1 (Facturas Emitidas Con Software Garante) {0}",
                 vbCrLf)
             text &= String.Format(
                 "{0} registros {1}{2}",
@@ -196,7 +195,7 @@ Public MustInherit Class EnvioLROE_
 
             Dim anula = DirectCast(Me, LROE_Anula_240_1_1)
             text &= String.Format(
-                "ANULACIÓN Modelo 240 - Capítulo 1.1 (Facturas Emitidas Con Software Garante) {0}",
+                "ANULACIÃN Modelo 240 - CapÃ­tulo 1.1 (Facturas Emitidas Con Software Garante) {0}",
                 vbCrLf)
             text &= String.Format(
                 "{0} registros {1}{2}",
@@ -207,7 +206,7 @@ Public MustInherit Class EnvioLROE_
         ElseIf TypeOf Me Is LROE_Consulta_240_1_1 Then
 
             text &= String.Format(
-                "CONSULTA Modelo 240 - Capítulo 1.1  (Facturas Emitidas Con Software Garante) {0}{1}",
+                "CONSULTA Modelo 240 - CapÃ­tulo 1.1  (Facturas Emitidas Con Software Garante) {0}{1}",
                 vbCrLf,
                 vbCrLf)
 
@@ -215,7 +214,7 @@ Public MustInherit Class EnvioLROE_
 
             Dim altaModi = DirectCast(Me, LROE_AltaModi_240_1_2)
             text &= String.Format(
-                "ALTA/MODIFICACIÓN Modelo 240 - Capítulo 1.2 (Facturas Emitidas Sin Software Garante) {0}",
+                "ALTA/MODIFICACIÃN Modelo 240 - CapÃ­tulo 1.2 (Facturas Emitidas Sin Software Garante) {0}",
                 vbCrLf)
             text &= String.Format(
                 "{0} registros {1}{2}",
@@ -227,7 +226,7 @@ Public MustInherit Class EnvioLROE_
 
             Dim anula = DirectCast(Me, LROE_Anula_240_1_2)
             text &= String.Format(
-                "ANULACIÓN Modelo 240 - Capítulo 1.2  (Facturas Emitidas Sin Software Garante) {0}",
+                "ANULACIÃN Modelo 240 - CapÃ­tulo 1.2  (Facturas Emitidas Sin Software Garante) {0}",
                 vbCrLf)
             text &= String.Format(
                 "{0} registros {1}{2}",
@@ -238,14 +237,14 @@ Public MustInherit Class EnvioLROE_
         ElseIf TypeOf Me Is LROE_Consulta_240_1_2 Then
 
             text &= String.Format(
-                "CONSULTA Modelo 240 - Capítulo 1.2  (Facturas Emitidas Sin Software Garante) {0}",
+                "CONSULTA Modelo 240 - CapÃ­tulo 1.2  (Facturas Emitidas Sin Software Garante) {0}",
                 vbCrLf)
 
         ElseIf TypeOf Me Is LROE_AltaModi_240_2 Then
 
             Dim altaModiRec = DirectCast(Me, LROE_AltaModi_240_2)
             text &= String.Format(
-                "ALTA/MODIFICACIÓN Modelo 240 - Capítulo 2 (Facturas Recibidas) {0}",
+                "ALTA/MODIFICACIÃN Modelo 240 - CapÃ­tulo 2 (Facturas Recibidas) {0}",
                 vbCrLf)
             text &= String.Format(
                 "{0} registros {1}{2}",
@@ -262,7 +261,7 @@ Public MustInherit Class EnvioLROE_
             If RequestLROE IsNot Nothing AndAlso RequestLROE.Consulta Then
                 ' CONSULTA
                 text &= String.Format(
-                    "Id Envío:{0}{1}{2}{3}",
+                    "Id EnvÃ­o:{0}{1}{2}{3}",
                     vbCrLf,
                     cabeceraLROE.Identificativo,
                     vbCrLf,
@@ -294,9 +293,9 @@ Public MustInherit Class EnvioLROE_
                     vbCrLf)
 
             Else
-                ' ALTA / ANULACIÓN / MODIFICACIÓN
+                ' ALTA / ANULACIÃN / MODIFICACIÃN
                 text &= String.Format(
-                    "Id Envío:{0}{1}{2}{3}",
+                    "Id EnvÃ­o:{0}{1}{2}{3}",
                     vbCrLf,
                     cabeceraLROE.Identificativo,
                     vbCrLf,
@@ -323,7 +322,7 @@ Public MustInherit Class EnvioLROE_
             Dim datosErrorEnvio As ErrorEnvio = _registro.DatosErrorEnvio
 
             text &= String.Format(
-                "{0}** ERROR DE ENVÍO **{1}{2}",
+                "{0}** ERROR DE ENVÃO **{1}{2}",
                 vbCrLf,
                 vbCrLf,
                 vbCrLf)
@@ -337,7 +336,7 @@ Public MustInherit Class EnvioLROE_
                 vbCrLf)
 
             text &= String.Format(
-                "Descripción:{0}{1}{2}{3}",
+                "DescripciÃ³n:{0}{1}{2}{3}",
                 vbCrLf,
                 datosErrorEnvio.Descripcion,
                 vbCrLf,
@@ -356,30 +355,32 @@ Public MustInherit Class EnvioLROE_
 
     ''' <summary>
     ''' Comprueba si la respuesta de consulta indica que hay registros.
-    ''' Mantiene la lógica original basada en ResultadoConsulta.ExistenRegistros = "S".
+    ''' Mantiene la lÃ³gica original basada en ResultadoConsulta.ExistenRegistros = "S".
     ''' </summary>
     Private Function HasResultadosConsulta(detalle As Object) As Boolean
-        Try
-            Dim resultadoConsulta =
-                RuntimeHelpers.GetObjectValue(
-                    NewLateBinding.LateGet(detalle, Nothing, "ResultadoConsulta",
-                                           New Object() {},
-                                           Nothing, Nothing, Nothing))
+        If detalle Is Nothing Then Return False
 
-            Dim existenRegistros =
-                RuntimeHelpers.GetObjectValue(
-                    NewLateBinding.LateGet(resultadoConsulta, Nothing, "ExistenRegistros",
-                                           New Object() {},
-                                           Nothing, Nothing, Nothing))
+        Dim conSG As ConRes240_1_1.LROEPJ240FacturasEmitidasConSGConsultaRespuesta =
+            TryCast(detalle, ConRes240_1_1.LROEPJ240FacturasEmitidasConSGConsultaRespuesta)
 
+        If conSG IsNot Nothing AndAlso conSG.ResultadoConsulta IsNot Nothing Then
             Return String.Equals(
-                existenRegistros.ToString(),
+                conSG.ResultadoConsulta.ExistenRegistros.ToString(),
                 "S",
                 StringComparison.OrdinalIgnoreCase)
+        End If
 
-        Catch
-            Return False
-        End Try
+        Dim sinSG As ConRes240_1_2.LROEPJ240FacturasEmitidasSinSGConsultaRespuesta =
+            TryCast(detalle, ConRes240_1_2.LROEPJ240FacturasEmitidasSinSGConsultaRespuesta)
+
+        If sinSG IsNot Nothing AndAlso sinSG.ResultadoConsulta IsNot Nothing Then
+            Return String.Equals(
+                sinSG.ResultadoConsulta.ExistenRegistros.ToString(),
+                "S",
+                StringComparison.OrdinalIgnoreCase)
+        End If
+
+        Return False
     End Function
 
     Private Function GetDatosConsulta(respuestas As Object) As String
